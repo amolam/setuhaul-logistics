@@ -4,7 +4,9 @@ Source of truth on 26 Nov: `origin/release/fde-sydney-pilot` at `e3c5bbe` (deplo
 release `d6b20b4` is deployed on the synthetic pilot, with booking ON under `OWNER-APPROVAL-20261127-DEMO-05`. All data
 is synthetic.
 
-**Reviewed against `main` on 28 Nov 2026 (`15553bb`).** This package presents the **private synthetic pilot**. It is not the challenge submission: the six hand-ins are indexed in [`docs/challenge/README.md`](../../docs/challenge/README.md), with their limits in [`docs/challenge/SUBMISSION.md`](../../docs/challenge/SUBMISSION.md). The pilot state below is as recorded on 27 Nov and owner-confirmed on 28 Nov; it was not re-checked in AWS for this review. There is no public demo URL and no production deployment.
+**Reviewed against `main` on 28 Nov 2026 (`15553bb`).** This package presents the **private synthetic pilot**. It is not the challenge submission: the six hand-ins are indexed in [`docs/challenge/README.md`](../../docs/challenge/README.md), with their limits in [`docs/challenge/SUBMISSION.md`](../../docs/challenge/SUBMISSION.md). The pilot state below is as recorded on 27 Nov and owner-confirmed on 28 Nov; it was not re-checked in AWS for that review. There is no demo URL that opens without a staff sign-in, and no production deployment.
+
+**29 Nov 2026: recorded pilot run.** A live run on the pilot was recorded and published as a narrated video, [`3_pilot_live_run_narrated.mp4`](https://github.com/amolam/setuhaul-logistics/releases/download/fde-submission-2026-11-29/3_pilot_live_run_narrated.mp4), on the release [`fde-submission-2026-11-29`](https://github.com/amolam/setuhaul-logistics/releases/tag/fde-submission-2026-11-29). The slides, diagrams and screenshots in this package were not changed. What the run adds, and what it found, is in the Evidence Register, Part E; the Live Demo Runbook has three new prerequisites from it (§2, rows 9 to 11).
 
 | Role | Files |
 |---|---|
@@ -60,6 +62,7 @@ The 27 Nov evidence is in the Evidence Register, Part D: D3a covers the deploy, 
 - workflow gaps W1 (multi-option dispatcher offers), W3 (driver confirmation of a dispatcher time change) and W4 (driver-requested cancellation): not implemented;
 - the paid golden re-run for prompt p6, deferred by the owner, so p6 is not model-validated;
 - native review of the Hindi/Hinglish date replies;
-- an eyeball check of one trace tree in LangSmith;
-- fresh screenshots;
+- ~~an eyeball check of one trace tree in LangSmith~~: done on 29 Nov 2026 during the recorded pilot run (Evidence Register, Part E);
+- fresh screenshots: still not taken (`screenshots/` are 23 Nov captures). The 29 Nov narrated video shows the current console, Telegram chats and a trace;
+- the two workflow gaps seen on the 29 Nov run (Gap Analysis §1): an offer inside the 30-minute confirmation lead, and fresh options that drop the driver's earliest time;
 - the OpenRouter key's $10 lifetime limit, which is the first limit reached at $2/day.

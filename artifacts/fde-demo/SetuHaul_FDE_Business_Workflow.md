@@ -147,4 +147,6 @@ date-specific replies in Hindi and Hinglish still await native review.
 Other limits that apply to this workflow:
 - gate arrival is recorded manually: there is no gate scanner or geofence;
 - the paid evaluation of the model on the date and reschedule prompt (p6) was deferred, so it is not model-validated;
-- the Hindi/Hinglish date replies await native review.
+- the Hindi/Hinglish date replies await native review;
+- seen on the pilot on 29 Nov 2026: the dispatcher console can offer a slot that starts within the 30-minute confirmation lead, and accepting it makes no booking (the case goes to a coordinator);
+- seen on the pilot on 29 Nov 2026: after *"That slot was just taken"*, the fresh options did not keep the driver's stated earliest time.
