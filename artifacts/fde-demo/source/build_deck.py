@@ -43,6 +43,7 @@ def build_deck():
     # 1 ------------------------------------------------------------------------------------------------------------
     s = blank(p, bg=NAVY)
     text(s, 0.7, 0.6, 9, 0.4, "FORWARD DEPLOYED ENGINEERING · CASE STUDY", size=13, bold=True, color=AMBER)
+    text(s, 8.63, 0.6, 4.0, 0.4, "Amol Mithari", size=13, bold=True, color=WHITE, align="r")
     text(s, 0.7, 1.1, 11.5, 0.9, "SetuHaul Logistics", size=44, bold=True, color=WHITE, font="Arial")
     text(s, 0.7, 1.95, 11.5, 0.6, "AI-Powered Logistics Operations Platform", size=26, color="CADCFC", font="Arial")
     text(s, 0.7, 2.85, 11.0, 0.9, "Drivers report delays in their own words. SetuHaul offers only dock slots that "

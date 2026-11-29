@@ -29,6 +29,8 @@ is synthetic.
 - the third bullet no longer quotes the booking shown in the MANUAL chat as an AUTO example;
 - the cancellation row says "(always)", and the speaker note matches the table.
 
+**Slide 1 (29 Nov 2026):** the author's name was added at the top right (in the `.pptx` and `source/build_deck.py`).
+
 `diagrams/03_high_level_architecture.png` was re-exported on 28 Nov from the corrected `source/diagrams_source.pptx` and now shows 50 migrations.
 
 **Reading the exports and screenshots (checked image by image on 28 Nov):**
