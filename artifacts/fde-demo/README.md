@@ -23,6 +23,12 @@ is synthetic.
 - slide 12 subtitle: 2,080 tests on the 26 Nov release, 2,233 on `main` since;
 - slide 16: one winner at 10, 20 and 50 requests; overlaps counted in the database at 10 and 20.
 
+**Slide 17 corrected on 29 Nov 2026** (in the `.pptx`, `source/diagrams.py`, `source/build_deck.py`, `source/diagrams_source.pptx` and the re-exported `diagrams/18_telegram_conversation_manual_vs_auto.png`):
+- the table now leads with the dispatcher's offer, and has a row for a driver changing the time in chat in place of the dispatcher's time change (which is always decided by authorized staff; Business Workflow §6, W3);
+- the eligibility footnote now matches migration 0047: the warehouse is on AUTO, the request is a new booking or a move to a later time, with no risk flag (including a start after the last new-start time), and not a dispatcher offer;
+- the third bullet no longer quotes the booking shown in the MANUAL chat as an AUTO example;
+- the cancellation row says "(always)", and the speaker note matches the table.
+
 `diagrams/03_high_level_architecture.png` was re-exported on 28 Nov from the corrected `source/diagrams_source.pptx` and now shows 50 migrations.
 
 **Reading the exports and screenshots (checked image by image on 28 Nov):**

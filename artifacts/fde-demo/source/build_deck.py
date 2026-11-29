@@ -539,8 +539,9 @@ def build_deck():
     notes(s, "Use when asked how it feels for a driver, or what AUTO changes. Left: the exact texts a driver sees in a "
           "chat booking, from the deployed templates. YES is a confirmation, and the reply says plainly it is not "
           "confirmed yet; only the planner's decision produces 'confirmed by the warehouse'. Right: MANUAL vs AUTO. "
-          "AUTO only ever confirms an eligible driver-chat booking; dispatcher offers, time changes and cancellations "
-          "always need a planner or ops lead. (60 s)")
+          "AUTO only ever confirms an eligible request the driver made in chat: a new booking, or a move to a later "
+          "time. Dispatcher offers, a dispatcher's time change and cancellations always need a planner or ops lead. "
+          "(60 s)")
 
     path = OUT / "SetuHaul_FDE_Demo.pptx"
     p.save(path)
