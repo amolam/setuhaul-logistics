@@ -4,7 +4,7 @@
 
 **Repo link:** https://github.com/amolam/setuhaul-logistics (public). The submission is on branch `main` (merged from `feat/fde-challenge-submission` by PR #58 on 27 Nov 2026).
 
-**Live demo link:** none public. The deployed synthetic AWS pilot uses a private staff console (Cognito sign-in with TOTP MFA required) and live Telegram limited to two owner-authorised synthetic test drivers, so there is no URL an evaluator can open. The prototype runs locally with one command (item 3).
+**Live demo link:** https://w8ptr7w960.execute-api.ap-southeast-2.amazonaws.com/pilot/app/ is the staff console of the deployed synthetic AWS pilot. Sign-in needs a Cognito staff account with TOTP MFA, and live Telegram is limited to two owner-authorised synthetic test drivers. The public health check, https://w8ptr7w960.execute-api.ap-southeast-2.amazonaws.com/pilot/health, answered `ok` when checked on 29 Nov 2026. A narrated recording of a live run on the pilot stands in for access: [`3_pilot_live_run_narrated.mp4`](https://github.com/amolam/setuhaul-logistics/releases/download/fde-submission-2026-11-29/3_pilot_live_run_narrated.mp4) (29 Nov 2026, 6 min 54 s). The prototype runs locally with one command (item 3).
 
 **Stack used:**
 - Python 3.14: FastAPI, Pydantic, psycopg 3.
@@ -53,7 +53,9 @@ This creates and starts a private local PostgreSQL cluster, applies all migratio
 
 ### 4. Scenario run
 
-**Video:** none recorded. Reproducible scripts:
+**Video:** [`1_scenario_run_narrated.mp4`](https://github.com/amolam/setuhaul-logistics/releases/download/fde-submission-2026-11-29/1_scenario_run_narrated.mp4) (recorded 29 Nov 2026, 3 min 03 s). It shows `python scripts/snapshot_scenario.py` on a private local PostgreSQL database with the rules reader, ending in `RESULT: PASS (6/6 checks)`. The narration is a synthetic voice.
+
+Reproducible scripts:
 - [`docs/challenge/SCENARIO_RUN.md`](SCENARIO_RUN.md)
 - `python scripts/snapshot_scenario.py`
 - `python -m pytest -q tests/test_scenario_run.py tests/test_snapshot_scenario.py`
@@ -68,6 +70,8 @@ This creates and starts a private local PostgreSQL cluster, applies all migratio
 ### 5. Integrity test
 
 **Link:** [`docs/challenge/INTEGRITY_PROOF.md`](INTEGRITY_PROOF.md). Command: `python scripts/integrity_proof.py 10`. It runs the full path: signed webhook, booking service, `hold_option()`, then the constraint.
+
+**Video:** [`2_integrity_test_narrated.mp4`](https://github.com/amolam/setuhaul-logistics/releases/download/fde-submission-2026-11-29/2_integrity_test_narrated.mp4) (recorded 29 Nov 2026, 3 min 43 s). It shows fresh runs of N = 10 and N = 20 on a private local PostgreSQL 18.6 database, each with 1 booking, 0 double bookings and `RESULT: PASS (9/9 checks)`. The recorded output files in the table below are the earlier runs.
 
 | Run | Requests sent | Bookings made (slot claims) | Told "slot taken" | Double bookings |
 |---|---:|---:|---:|---:|
@@ -100,11 +104,10 @@ It is a deterministic three-pass scoring planner (`w·wait + 2w·lateness + 30·
 ## What does not work yet
 
 **Not shown or not available**
-- **No video** of the scenario run was recorded.
-- **No public live demo.** The pilot console is private.
+- **The live demo needs a staff sign-in.** The pilot console is behind a Cognito sign-in with MFA. A recording of one pilot run is provided instead (see *Recordings* below).
 - **The booking path cannot run on the snapshot.** The supplied snapshot is dated 4 Aug 2026, and a hold then would be a booking in the past for the database. Booking under contention is shown on synthetic data (Run A and the integrity proof).
 - **Ladder levels 3, 4 and 5 are not run on the supplied snapshot's named cases.** The snapshot run covers levels 1, 2 and 6. Rules and compatibility (level 3), competing trucks (level 4) and a mid-conversation change (level 5) are shown on synthetic data (Run A, the integrity proof and the test suite), and as worked examples on the snapshot (`docs/1-frame/worked_examples.md`).
-- **Both scenario runs use the deterministic rules reader, not the AI model.** No model reads a message in the recorded evidence; the model reader is evaluated separately (`evals/`).
+- **Both scenario runs use the deterministic rules reader, not the AI model.** No model reads a message in the two scenario runs, the integrity test, or their videos. The model reader is evaluated separately (`evals/`). The pilot run video shows it reading live English, Hinglish and Hindi messages, but that is a recording of one run, not reproducible evidence.
 - **Three brief measures are not measured:**
   - average driver waiting from gate-in to dock-in;
   - warehouse slot utilisation;
@@ -119,7 +122,8 @@ It is a deterministic three-pass scoring planner (`w·wait + 2w·lateness + 30·
   - there is no console page for proposals (only the API);
   - the `max_yard_wait_min` fairness guard is not enforced.
 - **ETA:** no GPS, telematics, FASTag or SIM feed is connected. The fusion code supports them, but ETAs come from the plan, the driver, staff and gate-in. Gate arrival is entered by hand.
-- **Dispatcher workflow:** one slot per dispatcher offer. Drivers cannot request a cancellation of a confirmed booking. A driver does not confirm a dispatcher's time change.
+- **Dispatcher workflow:** one slot per dispatcher offer. The console can offer a slot that starts inside the 30-minute confirmation lead; when the driver accepts it, no booking is made and the case goes to a coordinator (seen on the pilot, 29 Nov 2026). Drivers cannot request a cancellation of a confirmed booking. A driver does not confirm a dispatcher's time change.
+- **Fresh options after a lost race:** after *"That slot was just taken"*, the new options did not keep the driver's stated earliest time (seen on the pilot, 29 Nov 2026).
 - **AI reader:** spend is capped daily; at the cap the rules reader takes over, and it understands less varied phrasing. The paid evaluation of the date and reschedule prompt (p6) is deferred pending owner approval. The Hindi and Hinglish date replies await native-speaker review.
 
 **External dependencies**
@@ -180,6 +184,22 @@ The recorded evidence above is the historical record (23 and 27 Nov 2026). On 28
 | Integrity, N = 50 | Test passed: 1 `OK`, 49 `LOST`, fresh options for every loser. Service answers only; no database count |
 
 **Four kinds of evidence, kept apart:** historical local evidence (23 and 27 Nov), this fresh local re-run (28 Nov), CI evidence (run 46045442429), and the pilot's status, which is owner-confirmed on 28 Nov 2026 and was not re-checked in AWS for this submission.
+
+## Recordings (29 Nov 2026)
+
+Three narrated recordings are attached to the release [`fde-submission-2026-11-29`](https://github.com/amolam/setuhaul-logistics/releases/tag/fde-submission-2026-11-29). Waiting time is cut in each, and the narration is a synthetic voice.
+
+| Recording | What it shows | Where it ran | AI model |
+|---|---|---|---|
+| [`1_scenario_run_narrated.mp4`](https://github.com/amolam/setuhaul-logistics/releases/download/fde-submission-2026-11-29/1_scenario_run_narrated.mp4) (3 min 03 s) | Item 4: the snapshot scenario, ending in the SHP1015 `NO_FEASIBLE_SLOT` escalation. PASS 6/6 | Private local PostgreSQL | Not called (rules reader) |
+| [`2_integrity_test_narrated.mp4`](https://github.com/amolam/setuhaul-logistics/releases/download/fde-submission-2026-11-29/2_integrity_test_narrated.mp4) (3 min 43 s) | Item 5: N = 10, then N = 20. One booking and zero double bookings in each. PASS 9/9 twice | Private local PostgreSQL 18.6 | Not involved |
+| [`3_pilot_live_run_narrated.mp4`](https://github.com/amolam/setuhaul-logistics/releases/download/fde-submission-2026-11-29/3_pilot_live_run_narrated.mp4) (6 min 54 s) | Beyond the brief: a dispatcher, a planner and two test drivers on Telegram. A planner-approved booking, an AUTO confirmation, an expired offer, two drivers and one slot, a scheduling proposal, and a safety escalation from a Hindi message | The synthetic AWS pilot | Reads the drivers' messages |
+
+**About the pilot recording.**
+- It is a fifth kind of evidence, kept apart from the four above: a recording of one run, not a reproducible test.
+- The consoles and chats were operated by an AI assistant on the owner's instruction; the title card says so.
+- The trace scene comes from an earlier run on the same day, and is labelled as such in the video.
+- For the run, the owner authorised three things on the pilot: extending the synthetic dock-slot seed data, switching Jaipur to AUTO for one scenario, and switching it back to MANUAL. At the end of the run Jaipur was on MANUAL and the health check answered `ok`.
 
 ## Requirement-to-evidence checklist
 

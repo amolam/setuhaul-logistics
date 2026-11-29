@@ -20,6 +20,8 @@ suite.
 
 Every number below is copied from a recorded output file. Each run used a fresh local PostgreSQL 18.6 database and the full production booking path.
 
+**Video:** a narrated recording of fresh N = 10 and N = 20 runs, made on 29 Nov 2026 (3 min 43 s): [`2_integrity_test_narrated.mp4`](https://github.com/amolam/setuhaul-logistics/releases/download/fde-submission-2026-11-29/2_integrity_test_narrated.mp4). Both runs end in `RESULT: PASS (9/9 checks)`. The video is not the source of the numbers in the table.
+
 | Run | Requests sent | Got the slot (hold, then pending request) | Told "slot taken" (`LOST`) | Other outcomes | Double bookings (overlapping active claims, whole DB) | Superuser bypass | Checks | Output |
 |---|---:|---:|---:|---:|---:|---|---|---|
 | **N = 10**, 27 Nov 2026, on the submission branch | 10 (all in flight before the first answer) | 1 | 9 | 0 | **0** | refused, `23P01` | PASS 9/9 | [`evidence/integrity_proof_n10.txt`](evidence/integrity_proof_n10.txt) |

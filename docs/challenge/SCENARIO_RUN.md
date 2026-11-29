@@ -9,7 +9,7 @@ Hand-in item 4. There are two reproducible runs. Both execute the real webhook, 
 
 The brief's measures are computed from these files: [`evidence/scenario_measures.md`](evidence/scenario_measures.md), using `python scripts/scenario_measures.py --write`.
 
-**No video was recorded.** To capture one, see *Recording* below.
+**Video:** a narrated recording of Run B, made on 29 Nov 2026 (3 min 03 s): [`1_scenario_run_narrated.mp4`](https://github.com/amolam/setuhaul-logistics/releases/download/fde-submission-2026-11-29/1_scenario_run_narrated.mp4). It ends in `RESULT: PASS (6/6 checks)`. The narration is a synthetic voice.
 
 ---
 
@@ -128,7 +128,7 @@ What each command does:
 
 ## Recording
 
-No video has been captured for this submission. To record one:
+A narrated recording of Run B was captured on 29 Nov 2026 (link at the top of this page). To record another:
 1. Start a screen recorder.
 2. Run `python scripts/snapshot_scenario.py` in a terminal. The whole run prints in about 10 seconds and ends with `RESULT: PASS`.
 3. For the two-sided view, run `python scripts/start_local.py` instead. It opens the demo console at `http://127.0.0.1:8765/demo`; then walk the flows. To show the no-slot escalation, add a reefer driver (the demo warehouses have no reefer dock) and report a delay.
