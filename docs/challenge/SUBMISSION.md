@@ -4,7 +4,7 @@
 
 **Repo link:** https://github.com/amolam/setuhaul-logistics (public). The submission is on branch `main` (merged from `feat/fde-challenge-submission` by PR #58 on 27 Nov 2026).
 
-**Live demo link:** https://w8ptr7w960.execute-api.ap-southeast-2.amazonaws.com/pilot/app/ is the staff console of the deployed synthetic AWS pilot. It is **not open to evaluators**: sign-in needs a Cognito staff account with TOTP MFA, and live Telegram is limited to two owner-authorised synthetic test drivers. The public health check, https://w8ptr7w960.execute-api.ap-southeast-2.amazonaws.com/pilot/health, answered `ok` when checked on 29 Nov 2026. A narrated recording of a live run on the pilot stands in for access: [`3_pilot_live_run_narrated.mp4`](https://github.com/amolam/setuhaul-logistics/releases/download/fde-submission-2026-11-29/3_pilot_live_run_narrated.mp4) (29 Nov 2026, 6 min 54 s). The prototype runs locally with one command (item 3).
+**Live demo link:** https://w8ptr7w960.execute-api.ap-southeast-2.amazonaws.com/pilot/app/ is the staff console of the deployed synthetic AWS pilot. Sign-in needs a Cognito staff account with TOTP MFA, and live Telegram is limited to two owner-authorised synthetic test drivers. The public health check, https://w8ptr7w960.execute-api.ap-southeast-2.amazonaws.com/pilot/health, answered `ok` when checked on 29 Nov 2026. A narrated recording of a live run on the pilot stands in for access: [`3_pilot_live_run_narrated.mp4`](https://github.com/amolam/setuhaul-logistics/releases/download/fde-submission-2026-11-29/3_pilot_live_run_narrated.mp4) (29 Nov 2026, 6 min 54 s). The prototype runs locally with one command (item 3).
 
 **Stack used:**
 - Python 3.14: FastAPI, Pydantic, psycopg 3.
@@ -104,7 +104,7 @@ It is a deterministic three-pass scoring planner (`w·wait + 2w·lateness + 30·
 ## What does not work yet
 
 **Not shown or not available**
-- **No live demo an evaluator can use.** The pilot console needs a staff sign-in with MFA. A recording of one pilot run is provided instead (see *Recordings* below).
+- **The live demo needs a staff sign-in.** The pilot console is behind a Cognito sign-in with MFA. A recording of one pilot run is provided instead (see *Recordings* below).
 - **The booking path cannot run on the snapshot.** The supplied snapshot is dated 4 Aug 2026, and a hold then would be a booking in the past for the database. Booking under contention is shown on synthetic data (Run A and the integrity proof).
 - **Ladder levels 3, 4 and 5 are not run on the supplied snapshot's named cases.** The snapshot run covers levels 1, 2 and 6. Rules and compatibility (level 3), competing trucks (level 4) and a mid-conversation change (level 5) are shown on synthetic data (Run A, the integrity proof and the test suite), and as worked examples on the snapshot (`docs/1-frame/worked_examples.md`).
 - **Both scenario runs use the deterministic rules reader, not the AI model.** No model reads a message in the two scenario runs, the integrity test, or their videos. The model reader is evaluated separately (`evals/`). The pilot run video shows it reading live English, Hinglish and Hindi messages, but that is a recording of one run, not reproducible evidence.
