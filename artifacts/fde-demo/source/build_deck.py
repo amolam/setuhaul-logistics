@@ -43,6 +43,7 @@ def build_deck():
     # 1 ------------------------------------------------------------------------------------------------------------
     s = blank(p, bg=NAVY)
     text(s, 0.7, 0.6, 9, 0.4, "FORWARD DEPLOYED ENGINEERING · CASE STUDY", size=13, bold=True, color=AMBER)
+    text(s, 8.63, 0.6, 4.0, 0.4, "Amol Mithari", size=13, bold=True, color=WHITE, align="r")
     text(s, 0.7, 1.1, 11.5, 0.9, "SetuHaul Logistics", size=44, bold=True, color=WHITE, font="Arial")
     text(s, 0.7, 1.95, 11.5, 0.6, "AI-Powered Logistics Operations Platform", size=26, color="CADCFC", font="Arial")
     text(s, 0.7, 2.85, 11.0, 0.9, "Drivers report delays in their own words. SetuHaul offers only dock slots that "
@@ -539,8 +540,9 @@ def build_deck():
     notes(s, "Use when asked how it feels for a driver, or what AUTO changes. Left: the exact texts a driver sees in a "
           "chat booking, from the deployed templates. YES is a confirmation, and the reply says plainly it is not "
           "confirmed yet; only the planner's decision produces 'confirmed by the warehouse'. Right: MANUAL vs AUTO. "
-          "AUTO only ever confirms an eligible driver-chat booking; dispatcher offers, time changes and cancellations "
-          "always need a planner or ops lead. (60 s)")
+          "AUTO only ever confirms an eligible request the driver made in chat: a new booking, or a move to a later "
+          "time. Dispatcher offers, a dispatcher's time change and cancellations always need a planner or ops lead. "
+          "(60 s)")
 
     path = OUT / "SetuHaul_FDE_Demo.pptx"
     p.save(path)

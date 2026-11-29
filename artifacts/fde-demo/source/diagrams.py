@@ -551,21 +551,25 @@ def d_conversation(s, ox=0.5, oy=1.55):
         y += h + 0.07
     rx = ox + 6.2
     rows = [["", "MANUAL", "AUTO"],
-            ["Driver-chat booking", "authorized staff decide", "confirmed by rule if eligible*; else authorized staff"],
             ["Driver accepts a dispatcher's offer", "authorized staff decide", "authorized staff decide (always)"],
-            ["Dispatcher requests a new time (driver informed, not asked)", "authorized staff decide", "authorized staff decide (always)"],
-            ["Cancellation", "authorized staff decide", "authorized staff decide"]]
+            ["Driver-chat booking", "authorized staff decide", "confirmed by rule if eligible*; else authorized staff"],
+            ["Driver changes time in chat", "authorized staff decide",
+             "confirmed by rule if eligible* (a move to a later time); else authorized staff"],
+            ["Cancellation", "authorized staff decide", "authorized staff decide (always)"]]
     table(s, rx, oy, 6.13, rows, [1.9, 1.45, 2.78], size=10, row_h=0.42)
-    text(s, rx, oy + 2.5, 6.13, 1.45, [
+    text(s, rx, oy + 2.4, 6.13, 1.8, [
         {"t": "Two separate events: the driver CONFIRMS (YES / Accept), which only holds the slot and asks; the "
               "AUTHORIZED STAFF APPROVE (or an eligible AUTO rule), which alone makes the booking. Authorized staff: a "
-              "planner or ops lead for every row; operations only for a standard driver-chat booking.", "bullet": True},
-        {"t": "*Eligible: a planner-authorised rule, a standard request, no risk flag (earlier, after hours, busier, "
-              "critical, reefer, smaller dock, safety, contradictory data) and not a dispatcher offer.",
+              "planner or ops lead for every row; operations too for rows 2 and 3 when the request has no risk flag.",
          "bullet": True},
-        {"t": "Seen live on 27 Nov with AUTO on Jaipur: \"Confirmed: dock D3 at 3:00 PM on 28 Nov.\" straight "
-              "after YES.", "bullet": True}], size=10, space_after=3)
-    text(s, rx, oy + 4.1, 6.13, 1.2, [
+        {"t": "*Eligible: the warehouse is on AUTO (set by a planner or ops lead); the request is a new booking or a "
+              "move to a later time; it has no risk flag (earlier, after hours, after the last new-start time, busier, "
+              "critical, reefer, smaller dock, safety, contradictory data); and it is not a dispatcher offer.",
+         "bullet": True},
+        {"t": "The chat on the left is MANUAL. In AUTO, an eligible request skips the \"NOT confirmed yet\" step: the "
+              "reply to YES is the confirmation itself. Seen live on the pilot with Jaipur on AUTO, 27 and 29 Nov.",
+         "bullet": True}], size=9.5, space_after=3)
+    text(s, rx, oy + 4.25, 6.13, 1.0, [
         {"t": "No-show (automatic) and completion, as sent:", "bold": True},
         {"t": "\"You did not reach the gate for order … within the grace period, so the slot was released. "
               "Your dispatcher will arrange the next step.\"", "size": 9.5, "color": MUTED},

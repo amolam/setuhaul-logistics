@@ -40,7 +40,10 @@
 | 6 | LangSmith | Project `setuhaul-synthetic-pilot` open, Threads view; zoom 125% | Recent threads visible |
 | 7 | Budget headroom | Owner check: `model_budget_day` spent today well below the cap ($2.00 with DEMO-04), **and** the OpenRouter key's remaining balance (owner-run key read) | The demo needs ≈ 4–8 extractions ≈ $0.01–0.03 plus judge calls |
 | 7a | No open SAFETY escalation on the demo shipments | Console → Escalations (or Schedule "Pending your decision") | None open for `SYN-SHP-TEST-*`. An open SAFETY escalation makes every booking for that shipment go to a person (by design); resolve it first: **(DEMO-04)** planners can press **Resolve…**; before, only operations/ops_lead from Ops health |
-| 8 | Fallback assets open in tabs | `screenshots/`, this deck (slides 7, 11, 13), `docs/release/evidence/smoke/option_d_smoke_20261126T140741Z.json` (release branch) | Ready |
+| 8 | Fallback assets open in tabs | The narrated recording of the 29 Nov pilot run ([video](https://github.com/amolam/setuhaul-logistics/releases/download/fde-submission-2026-11-29/3_pilot_live_run_narrated.mp4)), `screenshots/`, this deck (slides 7, 11, 13), `docs/release/evidence/smoke/option_d_smoke_20261126T140741Z.json` (release branch) | Ready |
+| 9 | **Dock slots cover the demo time** (added 29 Nov) | Dispatcher console → Dispatch → open a `SYN-SHP-TEST-<n>` shipment → **Load feasible slots** | At least one slot is listed. The synthetic slots are a rolling 96-hour window from the last seed run, so they run out. On 29 Nov none were left until the owner re-ran `python -m setuhaul.aws.synthetic_seed`; that run reaches 3 Dec 2026, 13:00 IST. The seed is owner-run and needs an AWS sign-in |
+| 10 | **Offers are sent early in the hour** (added 29 Nov) | Check the clock before step 2 | The slot offered starts **more than 30 minutes** from now. The console lists the next hour's slots, so in practice send dispatcher offers in the first 25 minutes of the hour. Inside the 30-minute confirmation lead the driver's Accept makes no booking (§9) |
+| 11 | **Console sessions are fresh** (added 29 Nov) | Sign in again just before going on | A console session lasts about one hour. A page reload followed by **Sign in with Cognito** renews it without a new MFA prompt while the sign-in cookie is valid |
 
 Have these commands ready. All are owner-run; none was run while preparing this package.
 
@@ -161,6 +164,7 @@ Optional, if time remains: approve Driver A's new request from step 5 to show th
 | Demo account failure (MFA, session) | Sign-in fails | Second pre-signed-in browser profile; else recorded screens | – |
 | Booking authorization expired | `/health` not authorized | Do not demo booking; show steps 3–4 up to "options" and the recorded approval | "The system refuses to book without current evidence: that is the point" |
 | A driver's booking stops after YES ("A coordinator will confirm the next step") | No request in Requests; Escalations shows an open SAFETY escalation for the shipment | Resolve the escalation (Resolve…), then the dispatcher sends the offer again. **Before DEMO-04** the conversation also stayed stuck at HELD: take over and hand back the conversation in the console to reset it | "Safety escalations always go to a person first" |
+| The same message after a driver **accepts a dispatcher offer**, with no SAFETY escalation open (seen 29 Nov) | No request in Requests; the slot offered starts within 30 minutes | Wait for the next hour's slots, then the dispatcher sends a new offer (prerequisite 10). The service log shows `NO_CONFIRMER_AVAILABLE` | "A booking needs time for a person to confirm it; inside that lead the system hands the case to a coordinator" |
 
 ## 10. Reset instructions (owner, after the session)
 

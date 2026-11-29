@@ -360,3 +360,22 @@ LangSmith project `setuhaul-synthetic-pilot` is on. Since the demo release, the 
 - Hindi and Hinglish wording of the new date replies: native review outstanding.
 - OpenRouter key: $10 lifetime limit, no reset; at $2/day it binds first (Cost Analysis §2.5).
 - LangSmith retention and access policy for full-content traces (synthetic data only) is not documented.
+
+---
+
+## Part E. 29 Nov 2026: recorded runs
+
+This part records what was done on 29 Nov 2026. It is a different kind of evidence from Parts A to D: recordings of single runs, not reproducible tests. Nothing in Parts A to D was changed.
+
+| Item | Evidence | Status |
+|---|---|---|
+| Three narrated recordings published | Release [`fde-submission-2026-11-29`](https://github.com/amolam/setuhaul-logistics/releases/tag/fde-submission-2026-11-29): scenario run (3 min 03 s), integrity test N = 10 and N = 20 (3 min 43 s), live pilot run (6 min 54 s). Linked from `docs/challenge/SUBMISSION.md`, *Recordings* | Published (public release assets) |
+| Scenario run and integrity test recordings | Local, private PostgreSQL 18.6; rules reader; no AWS call and no model call. `RESULT: PASS (6/6 checks)`; `RESULT: PASS (9/9 checks)` twice | Local evidence, recorded |
+| Live pilot run | Dispatcher, planner and the two allowlisted test drivers on Telegram. Shown: a planner-approved dispatcher offer; an AUTO confirmation of an eligible chat booking; an expired offer refused; two drivers and one slot (one request sent, the other told the slot was taken and re-offered); a scheduling proposal for 38 trucks; a SAFETY escalation from a Hindi (Devanagari) accident report, resolved by the planner | Pilot-demonstrated, one run |
+| Who operated the run | An AI assistant operated the consoles and both chats on the owner's instruction, in the owner's signed-in sessions. The video's title card says so | Disclosed |
+| LangSmith trace tree viewed (the eyeball check open since D3) | One `telegram_inbound` tree for a Hinglish delay message: inbound text, agent turn, model call, parameter check, tools. The trace scene in the video is from an earlier run the same day and is labelled so | Done, 29 Nov |
+| Pilot changes made for the run, each authorised by the owner | Synthetic dock-slot seed re-run (slots had run out on 28 Nov; now to 3 Dec 2026, 13:00 IST). Jaipur switched to AUTO for one scenario and back to MANUAL in the same run | Done; Jaipur on MANUAL at the end |
+| Pilot state at the end of the run | `/health` answered `ok`, booking authorized, kill switch disengaged; the SAFETY escalation resolved and the conversation handed back to the agent. Two synthetic bookings from the run were left to lapse | Observed 29 Nov; not re-checked since |
+| Found during the run | (1) An offer for a slot starting within the 30-minute confirmation lead makes no booking when accepted. (2) Fresh options after a lost race did not keep the driver's earliest time. Both are in the Gap Analysis §1 and in `SUBMISSION.md` | Gaps, not fixed |
+
+**Not claimed from this run:** load or latency figures, WhatsApp, anything about production, or that the run is repeatable evidence. The raw screen recordings are not published.
