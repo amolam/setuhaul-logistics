@@ -185,6 +185,12 @@ class OptionArg(_Strict):
     option_id: uuid.UUID
 
 
+class SelectArgs(OptionArg):
+    # 1 Dec 2026: the language the read-back is written AND recorded in (the driver's own). It was English for every
+    # driver: the consent step was the one reply that bypassed the templates (found by scoring the 29 Nov pilot replies).
+    language: Literal["en", "hi", "hi-Latn"] = "en"
+
+
 class ConfirmArgs(_Strict):
     message_id: int
 
@@ -211,7 +217,7 @@ class ScheduleArgs(_Strict):
 BOOKING_TOOLS = {"hold_option", "submit_booking_request", "move_appointment"}
 TOOLS = {"propose_facility_schedule": ScheduleArgs,
          "get_driver_context": None,"record_driver_report": DriverReport, "find_feasible_options": FindArgs,
-         "select_option": OptionArg, "confirm_selection": ConfirmArgs, "hold_option": OptionArg,
+         "select_option": SelectArgs, "confirm_selection": ConfirmArgs, "hold_option": OptionArg,
          "submit_booking_request": OptionArg, "release_hold": OptionArg, "get_booking_status": StatusArgs,
          "escalate_to_human": EscalateArgs}
 
@@ -678,7 +684,7 @@ class BookingService(LifecycleMixin):
             raise ServiceError(409, "NO_SHIPMENT_IN_THREAD")
         return sid, fac
 
-    def t_select_option(self, p, a: OptionArg, key):
+    def t_select_option(self, p, a: SelectArgs, key):
         sid, fac = self._driver_tx(p)
         with self.db.tx("agent", (fac,), p.driver_id) as c:
             f, ver = self._flow(c, p, self._thread(c, p))
@@ -688,7 +694,8 @@ class BookingService(LifecycleMixin):
             o = f.shown[str(a.option_id)]
             if o["expires_at"] < datetime.now(timezone.utc):
                 return env("OPTION_EXPIRED", {"code": "OPTION_EXPIRED"}, say_hint="Availability changed; fetch new options.")
-            text = f"You selected dock {o['dock_code']} at {human_time(o['start'])}. Shall I request it? Reply YES to confirm."
+            from ..agent import replies                      # the same fixed templates as every other reply
+            text = replies.t("read_back", a.language, dock_code=o["dock_code"], start=human_time(o["start"]))
             rb = c.execute("SELECT record_read_back(%s,%s,%s,%s)", (a.option_id, p.thread_id, text, p.name)).fetchone()[0]
             f.option_selected(str(a.option_id))
             self._save(c, f, ver)
