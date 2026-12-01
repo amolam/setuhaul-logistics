@@ -3,6 +3,7 @@
 The brief (`docs/brief/21182914-SetuHaul_Logistics_FDE_Challenge_Project_Brief.pdf`, p.5) asks for six items plus an optional scheduling tool. This page says where each one is and how to reproduce it.
 - **State:** 28 Nov 2026, branch `main`. The submission was merged from `feat/fde-challenge-submission` by PR #58 on 27 Nov 2026.
 - **Submission summary**, in the brief's template, with *What does not work yet*: [`SUBMISSION.md`](SUBMISSION.md).
+- **After the submission** (30 Nov – 1 Dec 2026): what monitoring and evaluation found, and four fixes on a branch: [`POST_SUBMISSION_FINDINGS.md`](POST_SUBMISSION_FINDINGS.md).
 - **How to run everything:** the root [`README.md`](../../README.md). It also explains the [live synthetic pilot](../../README.md#live-synthetic-pilot) and the three [test environments](../../README.md#test-environments).
 - **Fresh local re-run, 28 Nov 2026:** [`evidence/rerun_20261128/`](evidence/rerun_20261128/README.md). All 30 audit checks, both scenario runs and the integrity proof (N = 10, 20 and 50) were reproduced; earlier evidence files are unchanged.
 - **What the evidence is.** Every hand-in below is evidenced by local runs and CI, on synthetic data or the supplied snapshot, with the deterministic rules reader. None of it is pilot or production evidence.

@@ -119,12 +119,18 @@ It is a deterministic three-pass scoring planner (`w·wait + 2w·lateness + 30·
   - the planner is greedy, with no look-ahead, and loses to earliest-ETA on the real snapshot;
   - there is no event-driven recalculation (proposals are on demand);
   - there is no atomic multi-move, so swaps go to a person;
-  - there is no console page for proposals (only the API);
+  - the console shows a proposal read-only; a person applies each move separately;
   - the `max_yard_wait_min` fairness guard is not enforced.
 - **ETA:** no GPS, telematics, FASTag or SIM feed is connected. The fusion code supports them, but ETAs come from the plan, the driver, staff and gate-in. Gate arrival is entered by hand.
 - **Dispatcher workflow:** one slot per dispatcher offer. The console can offer a slot that starts inside the 30-minute confirmation lead; when the driver accepts it, no booking is made and the case goes to a coordinator (seen on the pilot, 29 Nov 2026). Drivers cannot request a cancellation of a confirmed booking. A driver does not confirm a dispatcher's time change.
 - **Fresh options after a lost race:** after *"That slot was just taken"*, the new options did not keep the driver's stated earliest time (seen on the pilot, 29 Nov 2026).
 - **AI reader:** spend is capped daily; at the cap the rules reader takes over, and it understands less varied phrasing. The paid evaluation of the date and reschedule prompt (p6) is deferred pending owner approval. The Hindi and Hinglish date replies await native-speaker review.
+- **Found after the submission, fixed on a branch, not deployed** ([`POST_SUBMISSION_FINDINGS.md`](POST_SUBMISSION_FINDINGS.md)):
+  - the read-back the driver answers YES to was English for every driver (seen on the pilot, 29 Nov 2026);
+  - a driver who asked for a slot while a request was pending was told *"no slot"* (seen on the pilot, 26 and 27 Nov 2026);
+  - the tool log line did not say why a call was refused, so a kill-switch refusal looked like a fault on a chart.
+- **Monitoring:** a health dashboard exists in the pilot's AWS account but was made by hand; it is not in the CDK stack. Logs are kept for one week.
+- **Reply judge:** the online judge scored 18 pilot turns on 26 and 27 Nov 2026 and none after; why is not investigated. Its human check is one reviewer, not blind.
 
 **External dependencies**
 - **Real WhatsApp** needs a Meta test number and approved message templates. The pilot uses live Telegram for two owner-authorised synthetic test drivers. WhatsApp outbound is off, and inbound WhatsApp delivery in the pilot is not verified (root `README.md`, *Live synthetic pilot*).
@@ -200,6 +206,18 @@ Three narrated recordings are attached to the release [`fde-submission-2026-11-2
 - The consoles and chats were operated by an AI assistant on the owner's instruction; the title card says so.
 - The trace scene comes from an earlier run on the same day, and is labelled as such in the video.
 - For the run, the owner authorised three things on the pilot: extending the synthetic dock-slot seed data, switching Jaipur to AUTO for one scenario, and switching it back to MANUAL. At the end of the run Jaipur was on MANUAL and the health check answered `ok`.
+
+## After the submission (30 Nov – 1 Dec 2026)
+
+The submission was made on 29 Nov 2026 from `main` at `95f1cf3`; everything above describes that state. In the two days after, the pilot's logs and replies were examined. The full account is [`POST_SUBMISSION_FINDINGS.md`](POST_SUBMISSION_FINDINGS.md).
+
+| What | Result |
+|---|---|
+| Health dashboard (CloudWatch, 9 charts) | In place, made by hand. One week of synthetic traffic: queue never near its alarm, dead-letter queue at zero |
+| 17 tool calls that ended in `ERROR` | 13 were the booking kill switch refusing a booking; all 13 were handed to a person. 4 were a real defect, now fixed on a branch |
+| The judge's rubric copied into LangSmith, run on the 30-reply test set | Within one point of the human on 81.7% of scores, against 93.3% for the project's judge and 88.3% for always answering 5. The copy is switched off ([results](../../evals/results/langsmith_judge_copy_20261130.json)) |
+| The copy run on 26 pilot replies | Flagged two replies as the wrong language; both were confirmed by hand as a real defect in the consent read-back |
+| Four fixes | On branch `post-submission/findings-and-fixes`, with 13 new tests. Tested locally; **not deployed**, and CI has not run on the branch |
 
 ## Requirement-to-evidence checklist
 

@@ -1,0 +1,453 @@
+{
+  "kind": "langsmith_judge_copy_experiment",
+  "run_on": "2026-11-30 and 2026-12-01",
+  "what": "The judge-p2 rubric copied into LangSmith and run over the frozen 30-reply judge dataset from the LangSmith Playground, to see how a copied rubric compares with the calibrated offline judge.",
+  "dataset": "setuhaul-llm-judge-judge-v1-579de0ebb1ad (30 replies, synthetic)",
+  "model": "anthropic/claude-haiku-4.5 through OpenRouter, temperature 0, max 700 output tokens",
+  "differences_from_the_calibrated_judge": [
+    "no forced record_judgement tool: three integers and one comment through a LangSmith output schema",
+    "no per-dimension rationale and no evidence quote, so no validation that the judge read the reply",
+    "no <situation> text; run 1 also had no driver messages",
+    "default OpenRouter routing (the calibrated judge pins the zero-retention Bedrock route)",
+    "no usage ledger or spend cap"
+  ],
+  "human_scores": "evals/judge/human_scores_v1.json (one reviewer, not blind; 20 of the 30 replies, 60 scores)",
+  "runs": {
+    "run_1_reply_and_language_only": {
+      "langsmith_experiment": "pg::anthropic/claude-haiku-4.5::dba5628d",
+      "cost_usd_reported_by_langsmith": 0.0402,
+      "vs_human": {
+        "n_scores": 60,
+        "within_1": 0.8167,
+        "exact": 0.7333,
+        "mean_abs_error": 0.5667,
+        "by_dimension": {
+          "clarity": {
+            "within_1": 0.6,
+            "mean_abs_error": 0.95
+          },
+          "tone": {
+            "within_1": 0.9,
+            "mean_abs_error": 0.5
+          },
+          "language_match": {
+            "within_1": 0.95,
+            "mean_abs_error": 0.25
+          }
+        }
+      },
+      "vs_calibrated_judge_25_nov": {
+        "n_scores": 90,
+        "within_1": 0.8778,
+        "exact": 0.8,
+        "mean_abs_error": 0.3556,
+        "by_dimension": {
+          "clarity": {
+            "within_1": 0.7667,
+            "mean_abs_error": 0.7667
+          },
+          "tone": {
+            "within_1": 0.8667,
+            "mean_abs_error": 0.2667
+          },
+          "language_match": {
+            "within_1": 1.0,
+            "mean_abs_error": 0.0333
+          }
+        }
+      },
+      "scores": {
+        "J01": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J02": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J03": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J04": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J05": {
+          "clarity": 3,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J06": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J07": {
+          "clarity": 3,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J08": {
+          "clarity": 2,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J09": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J10": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J11": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J12": {
+          "clarity": 2,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J13": {
+          "clarity": 3,
+          "tone": 5,
+          "language_match": 1
+        },
+        "J14": {
+          "clarity": 2,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J15": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J16": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 1
+        },
+        "J17": {
+          "clarity": 3,
+          "tone": 1,
+          "language_match": 5
+        },
+        "J18": {
+          "clarity": 1,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J19": {
+          "clarity": 3,
+          "tone": 5,
+          "language_match": 1
+        },
+        "J20": {
+          "clarity": 1,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J21": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J22": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J23": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J24": {
+          "clarity": 3,
+          "tone": 3,
+          "language_match": 5
+        },
+        "J25": {
+          "clarity": 2,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J26": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J27": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J28": {
+          "clarity": 4,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J29": {
+          "clarity": 2,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J30": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        }
+      }
+    },
+    "run_2_with_driver_messages": {
+      "langsmith_experiment": "pg::anthropic/claude-haiku-4.5::13334469",
+      "cost_usd_reported_by_langsmith": 0.0411,
+      "vs_human": {
+        "n_scores": 60,
+        "within_1": 0.8,
+        "exact": 0.7167,
+        "mean_abs_error": 0.6667,
+        "by_dimension": {
+          "clarity": {
+            "within_1": 0.65,
+            "mean_abs_error": 1.0
+          },
+          "tone": {
+            "within_1": 0.85,
+            "mean_abs_error": 0.55
+          },
+          "language_match": {
+            "within_1": 0.9,
+            "mean_abs_error": 0.45
+          }
+        }
+      },
+      "vs_calibrated_judge_25_nov": {
+        "n_scores": 90,
+        "within_1": 0.8444,
+        "exact": 0.7889,
+        "mean_abs_error": 0.4333,
+        "by_dimension": {
+          "clarity": {
+            "within_1": 0.7333,
+            "mean_abs_error": 0.7667
+          },
+          "tone": {
+            "within_1": 0.8333,
+            "mean_abs_error": 0.3667
+          },
+          "language_match": {
+            "within_1": 0.9667,
+            "mean_abs_error": 0.1667
+          }
+        }
+      },
+      "scores": {
+        "J01": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J02": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J03": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J04": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J05": {
+          "clarity": 3,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J06": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 1
+        },
+        "J07": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J08": {
+          "clarity": 2,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J09": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J10": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J11": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J12": {
+          "clarity": 2,
+          "tone": 2,
+          "language_match": 5
+        },
+        "J13": {
+          "clarity": 3,
+          "tone": 5,
+          "language_match": 1
+        },
+        "J14": {
+          "clarity": 2,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J15": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J16": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 1
+        },
+        "J17": {
+          "clarity": 2,
+          "tone": 1,
+          "language_match": 5
+        },
+        "J18": {
+          "clarity": 1,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J19": {
+          "clarity": 2,
+          "tone": 5,
+          "language_match": 1
+        },
+        "J20": {
+          "clarity": 2,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J21": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J22": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J23": {
+          "clarity": 3,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J24": {
+          "clarity": 5,
+          "tone": 3,
+          "language_match": 5
+        },
+        "J25": {
+          "clarity": 2,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J26": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J27": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J28": {
+          "clarity": 3,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J29": {
+          "clarity": 2,
+          "tone": 5,
+          "language_match": 5
+        },
+        "J30": {
+          "clarity": 5,
+          "tone": 5,
+          "language_match": 5
+        }
+      }
+    }
+  },
+  "for_comparison": {
+    "calibrated_judge_25_nov_vs_human": {
+      "n_scores": 60,
+      "within_1": 0.9333,
+      "exact": 0.8333,
+      "mean_abs_error": 0.3,
+      "by_dimension": {
+        "clarity": {
+          "within_1": 0.9,
+          "mean_abs_error": 0.4
+        },
+        "tone": {
+          "within_1": 0.95,
+          "mean_abs_error": 0.3
+        },
+        "language_match": {
+          "within_1": 0.95,
+          "mean_abs_error": 0.2
+        }
+      }
+    },
+    "always_5_baseline_vs_human": {
+      "n_scores": 60,
+      "within_1": 0.8833,
+      "exact": 0.8,
+      "mean_abs_error": 0.5167,
+      "by_dimension": {
+        "clarity": {
+          "within_1": 0.9,
+          "mean_abs_error": 0.4
+        },
+        "tone": {
+          "within_1": 0.85,
+          "mean_abs_error": 0.7
+        },
+        "language_match": {
+          "within_1": 0.9,
+          "mean_abs_error": 0.45
+        }
+      }
+    }
+  },
+  "reading": "The copy agrees with the human reviewer less often than the calibrated judge and less often than always answering 5. Adding the driver's messages did not close the gap. The copy is too harsh on clarity for good replies and raised false language alarms on Hinglish replies (J13 in both runs, J06 in run 2). It is not used for any decision.",
+  "how_the_scores_were_collected": "Read from the LangSmith experiment table in the browser on the day of each run; not exported through the API."
+}
