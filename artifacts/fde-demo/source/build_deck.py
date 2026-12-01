@@ -1,4 +1,4 @@
-"""Builds artifacts/fde-demo/SetuHaul_FDE_Demo.pptx (17 slides, editable) and source/diagrams_source.pptx.
+"""Builds artifacts/fde-demo/SetuHaul_FDE_Demo.pptx (18 slides, editable) and source/diagrams_source.pptx.
 
     python artifacts/fde-demo/source/build_deck.py
 
@@ -19,7 +19,7 @@ from pptx_kit import (AI_FILL, AI_LINE, AMBER, BLUE, DET_FILL, DET_LINE, EXT_FIL
                       legend_row, new_deck, notes, table, text)
 
 OUT = HERE.parent
-TOTAL = 17
+TOTAL = 18
 
 
 def frame(p, n, title, message, source):
@@ -543,6 +543,41 @@ def build_deck():
           "AUTO only ever confirms an eligible request the driver made in chat: a new booking, or a move to a later "
           "time. Dispatcher offers, a dispatcher's time change and cancellations always need a planner or ops lead. "
           "(60 s)")
+
+    # 18 (appendix, added 1 Dec 2026) --------------------------------------------------------------------------------
+    s = frame(p, 18, "After the submission: monitoring and evals found four defects",
+              "Appendix, 30 Nov – 1 Dec 2026. Fixes are on a branch, tested locally, NOT deployed",
+              "docs/challenge/POST_SUBMISSION_FINDINGS.md; evals/results/langsmith_judge_copy_20261130.json")
+    found = [("Metrics: a health dashboard", "CloudWatch, 9 charts: queue, dead-letter queue, errors, turn time, reader, tools, "
+              "escalations. One week of synthetic traffic: the queue never came near its alarm. Made by hand; not in "
+              "the CDK stack."),
+             ("Guardrail, seen in the logs", "17 tool calls ended in ERROR. 13 were the booking kill switch refusing a "
+              "booking; 13 of 13 were handed to a person. The log line lacked the reason code: now added."),
+             ("Defect: consent read-back in English", "Every driver was asked to confirm in English. Found by scoring 26 "
+              "pilot replies, confirmed in code. Now a template in English, Hindi and Hinglish; the database records "
+              "what the driver saw."),
+             ("Defect: \"no slot\" while a request was pending", "Seen 4 times. The flow refused a new search and the agent "
+              "called that \"no slot\". Now it says what is pending. Reproduced locally before the fix.")]
+    for i, (h, body) in enumerate(found):
+        card(s, 0.5 + (i % 2) * 4.15, 1.6 + (i // 2) * 2.62, 3.95, 2.45, h, body, size=12.5)
+    box(s, 8.95, 1.6, 3.88, 5.07, "", fill=AI_FILL, line=AI_LINE, radius=0.04)
+    text(s, 9.1, 1.68, 3.6, 0.4, "Same rubric, two judges", size=13.5, bold=True, color=NAVY)
+    text(s, 9.1, 2.1, 3.6, 0.6, "Within ±1 of one human reviewer, 60 scores, 30-reply test set", size=11, color=MUTED)
+    for i, (who, pct, colr) in enumerate([("The project's judge", "93.3%", GREEN), ("Always answering 5", "88.3%", INK),
+                                           ("Rubric copied into LangSmith", "81.7%", RED),
+                                           ("Copy, plus the driver's messages", "80.0%", RED)]):
+        text(s, 9.1, 2.85 + i * 0.62, 2.55, 0.5, who, size=12.5)
+        text(s, 11.6, 2.8 + i * 0.62, 1.1, 0.5, pct, size=17, bold=True, color=colr, align="r")
+    text(s, 9.1, 5.45, 3.6, 1.15, [{"t": "Same prompt, same model. The copy lacks the forced quote and reason per score.",
+                                    "bullet": True},
+                                   {"t": "The copy is switched off and used for nothing.", "bullet": True}], size=11.5,
+         space_after=4)
+    notes(s, "Use when asked what you did after you shipped, or how you know your judge works. Left: what one week "
+          "of monitoring showed. The 13 errors were the kill switch doing its job, and the fix was to the log line, "
+          "not the guardrail. The two defects were real, and both reached drivers. Right: I copied the judge's rubric "
+          "into LangSmith and it scored below a judge that always says 5. I guessed the cause was missing context, "
+          "tested that, and was wrong. A rubric that reads well is not evidence; measured agreement is. Say plainly "
+          "that none of the fixes is deployed. (60 s)")
 
     path = OUT / "SetuHaul_FDE_Demo.pptx"
     p.save(path)

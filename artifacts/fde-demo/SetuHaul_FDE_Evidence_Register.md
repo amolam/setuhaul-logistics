@@ -379,3 +379,19 @@ This part records what was done on 29 Nov 2026. It is a different kind of eviden
 | Found during the run | (1) An offer for a slot starting within the 30-minute confirmation lead makes no booking when accepted. (2) Fresh options after a lost race did not keep the driver's earliest time. Both are in the Gap Analysis §1 and in `SUBMISSION.md` | Gaps, not fixed |
 
 **Not claimed from this run:** load or latency figures, WhatsApp, anything about production, or that the run is repeatable evidence. The raw screen recordings are not published.
+
+## Part F. 30 Nov – 1 Dec 2026: after the submission
+
+Everything in this part was done after the submission of 29 Nov 2026. Full account: `docs/challenge/POST_SUBMISSION_FINDINGS.md`. It is the source for deck slide 18.
+
+| Item | Evidence | Status |
+|---|---|---|
+| Health dashboard, 9 charts | CloudWatch dashboard `setuhaul-pilot-health` in the pilot's AWS account: 5 charts on AWS metrics, 4 on the `agent.turn` and `agent.tool` log events | In place; made by hand, not in the CDK stack |
+| 17 tool calls ended in `ERROR`, 24–27 Nov | Agent log group, read-only Logs Insights queries on 1 Dec 2026. 13 `hold_option`, each on the path `confirmation → book → escalated:BOOKING_KILLED`, 13 of 13 escalated. 4 `find_feasible_options`, path `options`, not escalated | Read from the pilot's logs; one week of retention |
+| Judge agreement: 93.3% / 88.3% / 81.7% / 80.0% | `evals/results/langsmith_judge_copy_20261130.json`: within one point of the human scores (`evals/judge/human_scores_v1.json`, one reviewer, not blind, 60 scores) for the project's judge, always answering 5, the LangSmith copy, and the copy with the driver's messages | Measured; scores read from the LangSmith experiment tables, not exported |
+| 26 pilot replies scored by the copy | LangSmith evaluator `setuhaul-reply-quality-ls`, backfilled from 29 Nov 2026: tone 5.00, language match 4.69, clarity 4.35 | One run; the evaluator is switched off |
+| Consent read-back was English for every driver | Two `final_response` runs on 29 Nov 2026 with `language: hi-Latn` and an English reply; `setuhaul/api/service.py` at `95f1cf3` hard-coded the sentence | Confirmed by hand; fixed on the branch |
+| "No slot" while a request was pending | Reproduced locally with the same three tool results as on the pilot; the code returned is `NOT_ALLOWED_IN_SUBMITTED` | Confirmed; fixed on the branch |
+| Four fixes, 13 new tests | Branch `post-submission/findings-and-fixes`; `tests/test_post_submission_fixes.py` | Local only. **Not deployed; CI has not run on the branch** |
+
+**Not claimed from this part:** that any fix is live on the pilot, that CI passed, that the cause of the copy's lower agreement is known, or anything about the 4xx and 5xx responses on the dashboard, which were not traced.

@@ -54,7 +54,7 @@ The 27 Nov evidence is in the Evidence Register, Part D: D3a covers the deploy, 
 | File | What it is |
 |---|---|
 | `SetuHaul_FDE_Business_Workflow.md` | **New (27 Nov).** The canonical end-to-end workflow by actor: MANUAL vs AUTO, driver confirmation vs planner approval, no-show and rebooking, a Telegram example, and gaps W1–W5 |
-| `SetuHaul_FDE_Demo.pptx` | 17-slide editable deck (slide 17 is an appendix); native shapes and charts; speaker notes on every slide. Slide 4 is now the business workflow by actor; slides 11, 14 and 15 were updated 27 Nov |
+| `SetuHaul_FDE_Demo.pptx` | 18-slide editable deck (slides 17 and 18 are appendices; slide 18, added 1 Dec 2026, covers what was found after the submission); native shapes and charts; speaker notes on every slide. Slide 4 is now the business workflow by actor; slides 11, 14 and 15 were updated 27 Nov |
 | `SetuHaul_FDE_Presenter_Playbook.md` | Per-slide script, a 15-minute run of show plus questions (§0), the full 24-minute version, demo narration, audience variants |
 | `SetuHaul_FDE_QA_Preparation.md` | 101 questions in 14 groups (M: the 27 Nov releases; N: the business workflow) plus 6 rapid-fire questions, with short and detailed answers, evidence and follow-ups |
 | `SetuHaul_FDE_Technical_Appendix.md` | 21 sections plus §8a (business workflow and appointment states), with Mermaid diagrams and file references |
