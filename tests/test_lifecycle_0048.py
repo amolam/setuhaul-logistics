@@ -59,7 +59,8 @@ def booked(dsn, start: datetime, minutes: int = 60, facility=JAI, status="CONFIR
     with psycopg.connect(dsn, autocommit=True) as c:
         c.execute("SET search_path = setuhaul")
         c.execute("""INSERT INTO docks (dock_id,facility_id,dock_code,dock_type,supports_refrigerated,max_vehicle_weight_kg)
-                     VALUES (%s,%s,%s,'STANDARD',false,30000)""", (dock, facility, f"T{u[:4]}"))
+                     VALUES (%s,%s,%s,'STANDARD',false,30000)""", (dock, facility, f"T{u}"))   # all 8 hex digits:
+        # four collided now and then on docks_facility_id_dock_code_key (seen once in CI, 29 Nov 2026)
         occ = c.execute("""INSERT INTO dock_occupancy (dock_id,facility_id,during,kind,shipment_id,ref_id,created_by)
                            VALUES (%s,%s,tstzrange(%s,%s,'[)'),'APPOINTMENT',%s,%s,'test') RETURNING occupancy_id""",
                         (dock, facility, start, start + timedelta(minutes=minutes), d["sid"], appt)).fetchone()[0]

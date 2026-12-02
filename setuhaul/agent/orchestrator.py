@@ -46,6 +46,14 @@ _TOOL_OUT_KEYS = ("code", "verdict", "status", "escalation_id", "appointment_id"
                   "appointment_at_risk", "optimization_status", "solver_status")
 
 
+_CODE = re.compile(r"[A-Z][A-Z0-9_]{1,59}")
+
+
+def _tool_code(v) -> str | None:
+    """A tool result's code or reason for the log line, only when it is a code (BOOKING_KILLED), never a sentence."""
+    return v if isinstance(v, str) and _CODE.fullmatch(v) else None
+
+
 def _valid_uuid(v) -> str | None:
     try:
         return str(uuid.UUID(str(v)))
@@ -250,6 +258,10 @@ class Orchestrator:
             tracing.safe(lambda: telemetry.emit("agent.tool", res.correlation_id, turn_ref=res.turn_ref,
                          ingest_correlation_id=res.ingest_correlation_id, tool=name,
                          status=r["status"], ms=ms, requires_human=rh,
+                         # 1 Dec 2026: WHY a call did not succeed (BOOKING_KILLED, STALE_SHIPMENT, NO_SLOT_ON_...). Codes
+                         # from the fixed vocabularies only: free text never reaches the log (_tool_code).
+                         **{k: v for k, v in (("code", _tool_code(d.get("code"))), ("reason", _tool_code(d.get("reason"))))
+                            if v},
                          **{k: str(d[k]) for k in ("appointment_id", "approval_id", "escalation_id") if d.get(k)}))
             return r
 
@@ -583,7 +595,8 @@ class Orchestrator:
 
         if c.selected_option_id and state in ("OPTIONS_SHOWN", "CONFIRMED_BY_DRIVER"):
             res.path.append("select")
-            r = tool("select_option", option_id=c.selected_option_id)
+            r = tool("select_option", option_id=c.selected_option_id,
+                     language=lang if lang in ("en", "hi", "hi-Latn") else "en")   # the read-back in the driver's language
             if r["status"] == "OK":
                 return r["data"]["read_back"]                       # exact read-back text the database recorded
             return self._options_turn(None, None, lang, tool, res, data)
@@ -726,6 +739,17 @@ class Orchestrator:
             r = tool("find_feasible_options", **args)
         if r["status"] == "OK":
             return self._options_reply(r["data"]["options"], lang, res)
+        if r["status"] == "ERROR" and (r.get("data") or {}).get("code") in ("NOT_ALLOWED_IN_SUBMITTED", "NOT_ALLOWED_IN_HELD"):
+            # 1 Dec 2026 (seen 4 times on the pilot, 26-27 Nov): a request is already with the warehouse, so the flow
+            # refuses a new search. That was answered "no slot", which is a capacity answer and was not true. Say what
+            # is pending instead, from one read-only status call (the driver context only lists CURRENT appointments,
+            # and a pending request is not current yet). Nothing changes; with no pending request it stays "no slot".
+            st = tool("get_booking_status")
+            cur = next((a for a in (st.get("data") or {}).get("appointments", [])
+                        if a.get("status") == "PENDING_CONFIRMATION"), None) if st["status"] == "OK" else None
+            if cur:
+                res.path.append("already-pending")
+                return replies.t("pending", lang, dock_code=cur["dock_code"], start=cur["start"])
         why = (r.get("data") or {}).get("reason")
         if day and why in ("NO_SLOT_ON_REQUESTED_DAY", "REQUESTED_DATE_PAST", "REQUESTED_DATE_TOO_FAR"):
             from .dates import day_label, last_bookable_day

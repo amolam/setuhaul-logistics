@@ -24,6 +24,10 @@ T = {
     "pending": ("Request sent for dock {dock_code} at {start}. It is NOT confirmed yet; the warehouse will reply and I will tell you.",
                 "डॉक {dock_code}, {start} के लिए अनुरोध भेज दिया है। अभी पक्का नहीं है; वेयरहाउस के जवाब पर मैं बताऊँगा।"),
     "booked": ("Confirmed: dock {dock_code} at {start}.", "पक्का हो गया: डॉक {dock_code}, {start}।"),
+    # 1 Dec 2026: the read-back the driver answers YES to. The English text is unchanged (it was hard-coded in the
+    # service and sent to every driver); the Hindi and Hinglish wording awaits the owner's review.
+    "read_back": ("You selected dock {dock_code} at {start}. Shall I request it? Reply YES to confirm.",
+                  "आपने डॉक {dock_code}, {start} चुना है। क्या मैं इसका अनुरोध भेजूँ? पक्का करने के लिए YES भेजें।"),
     "status_none": ("You have no active booking for {shipment_id}.", "{shipment_id} की कोई सक्रिय बुकिंग नहीं है।"),
     "status": ("{shipment_id}: dock {dock_code} at {start}, status {status}.", "{shipment_id}: डॉक {dock_code}, {start}, स्थिति {status}।"),
     "coordinator": ("A coordinator has your details and will reply within {sla} minutes.",
@@ -84,6 +88,8 @@ HL = {
     "pending": "Dock {dock_code}, {start} ke liye request bhej di hai. Abhi ye NOT confirmed hai; warehouse ka jawab aate hi "
                "main bataunga.",
     "booked": "Pakka ho gaya: dock {dock_code}, {start}.",
+    "read_back": "Aapne dock {dock_code}, {start} chuna hai. Kya main iski request bhej doon? Pakka karne ke liye YES "
+                 "bhej dijiye.",
     "status_none": "{shipment_id} ki koi active booking nahi hai.",
     "status": "{shipment_id}: dock {dock_code}, {start}, status {status}.",
     "coordinator": "Aapki details coordinator ko mil gayi hain, {sla} minute mein jawab aayega.",

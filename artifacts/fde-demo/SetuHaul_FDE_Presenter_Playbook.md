@@ -1,6 +1,6 @@
 # SetuHaul FDE Demo: Presenter Playbook
 
-**Deck:** `SetuHaul_FDE_Demo.pptx` (17 slides; slide 17 is an appendix). **Talk:** the recommended run is 15 minutes of walkthrough including a 6-minute live demo, plus questions, inside a 20-minute slot (§0); the full 24-minute version is kept below it. **Evidence:** every number below is in `SetuHaul_FDE_Evidence_Register.md`. If you are tempted to say a number that is not there, don't.
+**Deck:** `SetuHaul_FDE_Demo.pptx` (18 slides; slides 17 and 18 are appendices). **Talk:** the recommended run is 15 minutes of walkthrough including a 6-minute live demo, plus questions, inside a 20-minute slot (§0); the full 24-minute version is kept below it. **Evidence:** every number below is in `SetuHaul_FDE_Evidence_Register.md`. If you are tempted to say a number that is not there, don't.
 
 **The one idea to carry through:** *the AI reads; code and the database decide; people approve.* Every slide is a variation on that sentence, and every hard question has an answer that goes back to it.
 
@@ -386,6 +386,15 @@ The core walkthrough is about 15 minutes, which leaves 3 to 5 minutes for questi
 3. **Script:** "These are the deployed templates, word for word. The driver says they're late, gets two slots, picks one and says YES, and the reply says plainly 'NOT confirmed yet'. Only when the planner approves does the driver read 'confirmed by the warehouse'. In AUTO, an eligible chat booking is confirmed straight away: we saw 'Confirmed: dock D3 at 3:00 PM on 28 Nov' live. Dispatcher offers, time changes and cancellations always need a planner."
 4. **Evidence:** `setuhaul/agent/replies.py`, `notify/telegram.py` (`OFFER_REPLIES`), `notify/outbound.py` (`TEMPLATES`), migration 0047.
 5. **Time:** as needed in Q&A.
+
+## Slide 18 (appendix, added 1 Dec 2026): After the submission: monitoring and evals found four defects
+
+1. **Purpose:** answer "what did you do after you shipped?" and "how do you know your judge works?".
+2. **Key message:** monitoring and evaluation found real defects in a system that was working, and a copied judge rubric scored below a judge that always answers 5. *None of the fixes is deployed; say so.*
+3. **Script:** "After I submitted, I built a health dashboard and ran a second judge. The dashboard showed 13 tool errors. Every one was the booking kill switch refusing a booking and handing the driver to a person, so the fix was to the log line, not the guardrail. The second judge flagged two replies as the wrong language, and it was right: the message the driver answers YES to was English for everyone. Then I measured that second judge on my 30 labelled replies. Mine agrees with a human 93% of the time, always answering 5 gets 88%, and the copy got 82%. Same prompt, same model. I guessed it lacked context, tested that, and was wrong."
+4. **Evidence:** `docs/challenge/POST_SUBMISSION_FINDINGS.md`; `evals/results/langsmith_judge_copy_20261130.json`; `tests/test_post_submission_fixes.py`.
+5. **Do not say:** that the fixes are live, that CI passed on them, or that the copy's failure is explained. The cause is not established.
+6. **Time:** as needed in Q&A.
 
 ---
 

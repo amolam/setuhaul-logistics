@@ -67,7 +67,7 @@ sequenceDiagram
     Q->>AG: event
     AG->>AG: turn id T = uuid5(C:message:generation) (the turn's correlation_id AND turn_ref)
     AG->>DB: optimization_runs.request_id = T; agent_turn_metrics.turn_ref = T
-    AG->>CW: agent.tool {T, ingest C, tool, status, appointment_id, approval_id}; agent.turn {T, ingest C, ...}; "agent turn … correlation_id=T turn_ref=T ingest_correlation_id=C"
+    AG->>CW: agent.tool {T, ingest C, tool, status, code (since 1 Dec 2026), appointment_id, approval_id}; agent.turn {T, ingest C, ...}; "agent turn … correlation_id=T turn_ref=T ingest_correlation_id=C"
     AG-->>LS: after the batch: trace id T, metadata.ingest_correlation_id = C (bounded flush, may be dropped)
     Note over CW,LS: console "Recent turns" shows T and a trace link; search CloudWatch for C or T
 ```
