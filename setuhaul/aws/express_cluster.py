@@ -134,6 +134,7 @@ class ExpressCluster:
                   and all(i["DBInstanceStatus"] == "available" for i in self.instances(c)) and c["DBClusterMembers"])
             return c if ok else None
         c = self._wait("the cluster to be available inside the VPC", private_and_available, 1500, 15)
+        self.apply_tags()                                         # the express-created instance gets no tags otherwise
 
         if not c.get("HttpEndpointEnabled"):
             self.when_available("turning on the Data API", self.rds.enable_http_endpoint, ResourceArn=c["DBClusterArn"])
@@ -214,7 +215,30 @@ class ExpressCluster:
         problems = self.private_problems(self.describe())
         if problems:
             raise Fail("the cluster is not private: " + "; ".join(problems))
+        self.apply_tags()                                         # re-asserted on every stack update (add-only)
         return self.data()
+
+    # ------------------------------------------------------------------ tags (AWS resource governance, add-only)
+    def apply_tags(self) -> bool:
+        """Re-assert props["Tags"] on the cluster and every member instance. Only keys that are missing or differ
+        are written; no tag is ever removed and ModifyDBCluster is never called. A tagging problem never fails the
+        CloudFormation event: it is logged and reported as False."""
+        want = {str(k): str(v) for k, v in (self.p.get("Tags") or {}).items()}
+        if not want:
+            return True
+        try:
+            c = self.describe()
+            arns = [c["DBClusterArn"]] + [i["DBInstanceArn"] for i in self.instances(c) if i.get("DBInstanceArn")]
+            for arn in arns:
+                have = {t["Key"]: t["Value"] for t in self.rds.list_tags_for_resource(ResourceName=arn).get("TagList", [])}
+                missing = {k: v for k, v in want.items() if have.get(k) != v}
+                if missing:
+                    self.rds.add_tags_to_resource(ResourceName=arn, Tags=[{"Key": k, "Value": v} for k, v in missing.items()])
+                    log.info("tags applied to %s: %s", arn, sorted(missing))
+            return True
+        except Exception as e:                                    # noqa: BLE001 - tagging must never block an update
+            log.warning("tagging %s failed; the event continues: %s", self.id, e)
+            return False
 
     def delete(self) -> None:
         c = self.describe()

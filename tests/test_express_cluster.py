@@ -71,7 +71,21 @@ class FakeRds:
         self.busy = self.busy_after_change
 
     def describe_db_instances(self, DBInstanceIdentifier):
-        return {"DBInstances": [{"DBInstanceStatus": "available", "PubliclyAccessible": self.public_instance}]}
+        return {"DBInstances": [{"DBInstanceStatus": "available", "PubliclyAccessible": self.public_instance,
+                                 "DBInstanceArn": f"arn:db:{DBInstanceIdentifier}"}]}
+
+    tags: dict = None                                                   # ARN -> {key: value}
+    tag_error = False
+
+    def list_tags_for_resource(self, ResourceName):
+        if self.tag_error:
+            raise RuntimeError("AccessDenied: rds:ListTagsForResource")
+        return {"TagList": [{"Key": k, "Value": v} for k, v in (self.tags or {}).get(ResourceName, {}).items()]}
+
+    def add_tags_to_resource(self, ResourceName, Tags):
+        self.calls.append(("add_tags_to_resource", ResourceName, {t["Key"]: t["Value"] for t in Tags}))
+        self.tags = self.tags or {}
+        self.tags.setdefault(ResourceName, {}).update({t["Key"]: t["Value"] for t in Tags})
 
     def enable_http_endpoint(self, ResourceArn):
         self._changing()
@@ -320,3 +334,46 @@ def test_the_bootstrap_refuses_malformed_names_and_plain_passwords():
         run(None, "setuhaul; DROP DATABASE x", "setuhaul_owner", xc.scram_verifier("p"))
     with pytest.raises(ValueError):
         run(None, "setuhaul", "setuhaul_owner", "a-plain-password")
+
+
+# ---------------------------------------------------------------- tags (AWS resource governance, approved 2026-12-18)
+APPROVED = {"Project": "setuhaul-logistics", "Environment": "pilot", "Owner": "amol", "Company": "Personal",
+            "CostCenter": "CC-SETUHAUL", "ManagedBy": "cdk", "DataClass": "synthetic"}
+
+
+def test_create_tags_the_cluster_and_the_express_created_instance():
+    rds = FakeRds()
+    make(rds).create()
+    assert rds.tags["arn:db:setuhaul-pilot-instance-1"] == {"Project": "SetuHaul"}          # PROPS["Tags"]
+
+
+def test_an_update_with_new_tags_adds_them_without_modifying_the_cluster():
+    rds = FakeRds()
+    x = make(rds)
+    x.create()
+    before = len(rds.calls)
+    x.p = dict(x.p, Tags=APPROVED)
+    x.update()
+    new = rds.calls[before:]
+    assert not [c for c in new if c[0] == "modify_db_cluster"]
+    assert {c[1] for c in new if c[0] == "add_tags_to_resource"} == {"arn:cluster", "arn:db:setuhaul-pilot-instance-1"}
+    assert rds.tags["arn:cluster"]["Project"] == "setuhaul-logistics"
+
+
+def test_an_update_with_unchanged_tags_writes_nothing_and_never_removes_a_tag():
+    rds = FakeRds()
+    x = make(rds)
+    x.create()
+    rds.tags["arn:cluster"]["Backup"] = "kept"                     # set by someone else
+    before = len(rds.calls)
+    x.update()
+    assert not [c for c in rds.calls[before:] if c[0] == "add_tags_to_resource"]
+    assert rds.tags["arn:cluster"]["Backup"] == "kept"
+
+
+def test_a_tagging_failure_never_fails_the_update():
+    rds = FakeRds()
+    x = make(rds)
+    x.create()
+    rds.tag_error = True
+    assert x.update()["ClusterArn"] == "arn:cluster"
