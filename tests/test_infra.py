@@ -892,3 +892,35 @@ def test_the_overall_model_budget_is_bounded_and_covers_the_judge(tmp_path):
                     "below-judge": dict(llm_daily_budget_usd="0.5", llm_judge_budget_usd="0.75")}.items():
         with pytest.raises(ValueError):
             _stack(tmp_path, f"b-{tag}", booking_approval="OWNER-APPROVAL-20261125-test1", **kw)
+
+
+# ------------------------------------------------------------------ AWS resource governance (approved 2026-12-18)
+APPROVED_TAGS = {"Project": "setuhaul-logistics", "Environment": "pilot", "Owner": "amol", "Company": "Personal",
+                 "CostCenter": "CC-SETUHAUL", "ManagedBy": "cdk", "DataClass": "synthetic"}
+
+
+def _tags_of(props):
+    tags = props.get("Tags") or props.get("UserPoolTags") or {}
+    return {x["Key"]: x["Value"] for x in tags} if isinstance(tags, list) else dict(tags)
+
+
+@pytest.mark.parametrize("kind", ["AWS::Lambda::Function", "AWS::SQS::Queue", "AWS::KMS::Key", "AWS::SecretsManager::Secret",
+                                  "AWS::EC2::VPC", "AWS::Logs::LogGroup", "AWS::Cognito::UserPool", "AWS::StepFunctions::StateMachine"])
+def test_every_taggable_resource_carries_the_approved_tag_set(t, kind):
+    found = resources(t, kind)
+    assert found, kind
+    for logical, r in found.items():
+        tags = _tags_of(r["Properties"])
+        assert {k: tags.get(k) for k in APPROVED_TAGS} == APPROVED_TAGS, (kind, logical, tags)
+
+
+def test_the_express_aurora_custom_resource_receives_the_same_tags(t):
+    """Tags.of never reaches a Custom:: resource, so the stack passes the set explicitly (used on create)."""
+    (db,) = resources(t, "Custom::SetuHaulExpressAurora").values()
+    assert db["Properties"]["Tags"] == APPROVED_TAGS
+
+
+def test_no_resource_keeps_the_legacy_project_value(t):
+    legacy = [n for n, r in t.to_json()["Resources"].items()
+              if _tags_of(r.get("Properties", {})).get("Project", "setuhaul-logistics") != "setuhaul-logistics"]
+    assert not legacy, legacy

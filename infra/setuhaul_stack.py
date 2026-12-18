@@ -79,6 +79,13 @@ WORKLOAD_ROLES = {
 }
 
 
+def standard_tags(environment_name: str) -> dict[str, str]:
+    """The approved AWS tag set for SetuHaul (Project, Environment, Owner, Company, CostCenter, ManagedBy)
+    plus the existing DataClass. Company is Personal: SetuHaul began as an FDE Academy assignment."""
+    return {"Project": "setuhaul-logistics", "Environment": environment_name, "Owner": "amol", "Company": "Personal",
+            "CostCenter": "CC-SETUHAUL", "ManagedBy": "cdk", "DataClass": "synthetic"}
+
+
 class SetuHaulPilotStack(Stack):
     def __init__(self, scope: Construct, cid: str, *, lambda_asset: str, environment_name: str = "pilot",
                  whatsapp_phone_number_id: str = "", alarm_email: str = "", llm_daily_budget_usd: str = "0.25",
@@ -148,7 +155,11 @@ class SetuHaulPilotStack(Stack):
         asset = Path(lambda_asset)
         self.release = hashlib.sha256(asset.read_bytes()).hexdigest()[:12] if asset.is_file() else "0" * 12
         env_label = f"{environment_name}-{REGION}"
-        for k, v in {"Project": "SetuHaul", "Environment": environment_name, "DataClass": "synthetic"}.items():
+        # AWS resource governance (2026-12-18, approved standard): every taggable resource carries these keys.
+        # Tags.of does not reach the Custom::SetuHaulExpressAurora resource, so express_aurora passes the same set
+        # explicitly. DataClass is kept as it was.
+        self.standard_tags = standard_tags(environment_name)
+        for k, v in self.standard_tags.items():
             Tags.of(self).add(k, v)
 
         key = kms.Key(self, "Key", enable_key_rotation=True, alias=f"alias/setuhaul-{environment_name}",
@@ -553,7 +564,7 @@ class SetuHaulPilotStack(Stack):
                                 "OwnerSecretArn": self.owner_secret.secret_arn, "DatabaseName": "setuhaul",
                                 "BootstrapFunction": boot.function_name,
                                 "LogGroupName": db_log_group, "LogRetentionDays": "7",
-                                "Tags": {"Project": "SetuHaul", "Environment": environment_name, "DataClass": "synthetic"}})
+                                "Tags": dict(self.standard_tags)})
         db.node.add_dependency(boot)
         self.db_resource = db
         return db.get_att_string("ClusterArn")
